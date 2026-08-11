@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Online | MunshiRam Sweet & Namkeen</title>
+  <meta name="description" content="Order premium Indian sweets, namkeen, bakery & gift hampers online from MunshiRam Sweet & Namkeen. Select items, enter your details and get fresh delivery." />
+
+<link rel="icon" type="image/x-icon" href="logo.webp" />
+
+  <!-- ============ PWA / MOBILE APP ============ -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#7A1F1F" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MunshiRam" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="order.css" />
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span><i class="fas fa-map-marker-alt"></i> Main Market Road, Your City</span>
+        <span><i class="fas fa-clock"></i> Open Daily: 8:00 AM – 10:00 PM</span>
+      </div>
+      <div class="topbar-right">
+        <a href="tel:+919958962309"><i class="fas fa-phone-alt"></i> +91 89589 62309</a>
+        <a href="https://wa.me/919958962309" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="MunshiRam Sweet & Namkeen Home">
+        <img src="logo.webp" alt="MunshiRam Sweet & Namkeen Logo" />
+      </a>
+      <nav class="nav-right" aria-label="Secondary navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#products">Products</a></li>
+          <li><a href="order.html" class="active">Order Online</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#products">Products</a></li>
+      <li><a href="order.html">Order Online</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- Page Header -->
+    <section class="order-hero">
+      <div class="container">
+        <h1>Order <span>Online</span></h1>
+        <p>Select your favourite items, enter your details & we'll deliver fresh to your doorstep.</p>
+      </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="order-section section-pad">
+      <div class="container order-layout">
+
+        <!-- Product Selection -->
+        <div class="order-products">
+          <div class="order-subhead">
+            <h2>1. Select Your Items</h2>
+            <p>Tap + on the items you'd like to order.</p>
+          </div>
+          <div class="order-products-grid" id="orderProductsGrid">
+            <!-- Injected by order.js -->
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <aside class="order-summary">
+          <div class="summary-card">
+            <h3><i class="fas fa-receipt"></i> Your Order</h3>
+            <div class="summary-items" id="summaryItems">
+              <p class="summary-empty">No items selected yet. Add items to place an order.</p>
+            </div>
+            <div class="summary-total">
+              <span>Total Amount</span>
+              <strong id="summaryTotal">₹0</strong>
+            </div>
+          </div>
+
+          <!-- Customer Details -->
+          <div class="summary-card">
+            <h3><i class="fas fa-user"></i> 2. Your Details</h3>
+            <form id="orderForm">
+              <div class="form-group">
+                <input type="text" id="custName" placeholder="Full Name *" required />
+              </div>
+              <div class="form-group">
+                <input type="tel" id="custPhone" placeholder="Phone / WhatsApp Number *" required pattern="[0-9+ ]{10,}" />
+              </div>
+              <div class="form-group">
+                <textarea id="custAddress" placeholder="Full Delivery Address *" required></textarea>
+              </div>
+              <div class="form-group">
+                <select id="custPayment">
+                  <option value="COD">Cash on Delivery</option>
+                  <option value="UPI">UPI / Online Payment</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <textarea id="custNote" placeholder="Order note (optional)"></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold ripple" id="placeOrderBtn">
+                <i class="fas fa-check-circle"></i> Place Order
+              </button>
+              <p class="form-note" id="orderFormNote"></p>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> MunshiRam Sweet & Namkeen. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <div class="order-success" id="orderSuccess">
+    <div class="os-card">
+      <i class="fas fa-check-circle"></i>
+      <h2>Order Placed!</h2>
+      <p>Thank you for your order. We will call you shortly to confirm.</p>
+      <p class="os-id">Order ID: <strong id="osOrderId"></strong></p>
+      <button class="btn btn-gold ripple" id="osContinue">Continue Shopping</button>
+    </div>
+  </div>
+
+<script src="firebase-config.js"></script>
+  <script src="data.js"></script>
+  <script src="order.js"></script>
+  <!-- PWA Service Worker Registration -->
+  <script src="register-sw.js"></script>
+</body>
+</html>

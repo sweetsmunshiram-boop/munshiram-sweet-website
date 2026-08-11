@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders | MunshiRam Sweet &amp; Namkeen</title>
+  <meta name="description" content="Track your order status, view order history, download invoices and reorder your favourite MunshiRam sweets & namkeen." />
+
+<link rel="icon" type="image/x-icon" href="logo.webp" />
+
+  <!-- ============ PWA / MOBILE APP ============ -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#7A1F1F" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MunshiRam" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span><i class="fas fa-map-marker-alt"></i> Main Market Road, Your City</span>
+        <span><i class="fas fa-clock"></i> Open Daily: 8:00 AM – 10:00 PM</span>
+      </div>
+      <div class="topbar-right">
+        <a href="tel:+919958962309"><i class="fas fa-phone-alt"></i> +91 89589 62309</a>
+        <a href="https://wa.me/919958962309" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="MunshiRam Sweet & Namkeen Home">
+        <img src="logo.webp" alt="MunshiRam Sweet & Namkeen Logo" />
+      </a>
+      <nav class="nav-right" aria-label="Secondary navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#products">Products</a></li>
+          <li><a href="order.html">Order Online</a></li>
+          <li><a href="my-orders.html" class="active">My Orders</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#products">Products</a></li>
+      <li><a href="order.html">Order Online</a></li>
+      <li><a href="my-orders.html">My Orders</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- Page Header -->
+    <section class="orders-hero">
+      <div class="container">
+        <h1>My <span>Orders</span></h1>
+        <p>Track your order status, view history &amp; download invoices.</p>
+      </div>
+    </section>
+
+    <!-- Orders Section -->
+    <section class="orders-section section-pad">
+      <div class="container">
+
+        <!-- Toolbar: search / filter / sort -->
+        <div class="orders-toolbar">
+          <input type="text" id="orderSearch" class="search-input" placeholder="Search by Order ID or Customer name..." />
+          <select id="orderFilter">
+            <option value="all">All Orders</option>
+            <option value="active">Active</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <select id="orderSort">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="highest">Highest Total</option>
+            <option value="lowest">Lowest Total</option>
+          </select>
+        </div>
+
+        <!-- Order List (rendered by script.js) -->
+        <div class="order-list" id="ordersList">
+          <div class="orders-empty">
+            <div class="empty-icon"><i class="fas fa-box-open"></i></div>
+            <h2>No Orders Yet</h2>
+            <p>Your delicious journey starts here.</p>
+            <a href="index.html#products" class="btn btn-gold ripple">Explore Products</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>© <span id="ordersYear"></span> MunshiRam Sweet &amp; Namkeen. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Order Details Modal -->
+  <div class="order-detail-modal" id="orderDetailModal">
+    <div class="order-detail-box">
+      <div id="orderDetailBox"></div>
+    </div>
+  </div>
+
+  <!-- Printable Invoice -->
+  <div class="invoice-print" id="invoicePrint"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+<!-- Scripts (data.js = central data layer, then script.js which renders this page) -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <!-- PWA Service Worker Registration -->
+  <script src="register-sw.js"></script>
+</body>
+</html>
